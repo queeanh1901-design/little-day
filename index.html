@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Little Day</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Pinyon+Script&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#e6f0f8;--card:#fff1f3;--ink:#5b4543;--soft:#9a8683;--rose:#b57873;--blush:#e6b3bd;--pearl:#fadde2;--gold:#d9b8b4;--champ:#f2cfd5;--mist:#9fc3dc;--line:#f0c9d0;--inp:#fff8f9;--sh:0 6px 24px rgba(181,120,115,.12);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a2121;--card:#352a2a;--ink:#f1e3de;--soft:#b9a39f;--rose:#d89a94;--blush:#8a6a66;--pearl:#43353a;--gold:#c0af99;--champ:#6c6450;--mist:#8b9496;--line:#4b3b3b;--sh:0 6px 24px rgba(0,0,0,.3);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a2121;--card:#352a2a;--ink:#f1e3de;--soft:#b9a39f;--rose:#d89a94;--blush:#8a6a66;--pearl:#43353a;--gold:#c0af99;--champ:#6c6450;--mist:#8b9496;--line:#4b3b3b;--sh:0 6px 24px rgba(0,0,0,.3);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg) radial-gradient(circle,transparent 7px,color-mix(in srgb,var(--card) 55%,transparent) 7.5px,color-mix(in srgb,var(--card) 55%,transparent) 9px,transparent 9.5px) 0 0/26px 26px;color:var(--ink);font:15px/1.5 'Nunito Sans',system-ui,sans-serif;display:flex;min-height:100vh}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;margin:0}
+h1{font:400 2.9rem/1.1 'Pinyon Script',cursive;color:var(--rose)}h3{font-size:1.2rem}
+aside{width:240px;flex:none;background:var(--card);border-right:1px solid var(--line);padding:26px 16px;display:flex;flex-direction:column;gap:6px;position:sticky;top:0;height:100vh}
+.logo{text-align:center;margin-bottom:22px}
+aside::after{content:"";position:absolute;top:0;bottom:0;right:-10px;width:10px;background:radial-gradient(circle at 0 50%,var(--card) 6px,transparent 6.5px) 0 0/10px 14px repeat-y}
+.sub::after{content:"";display:block;height:10px;margin-top:8px;max-width:260px;opacity:.9;background:radial-gradient(circle at 5px 0,transparent 4px,var(--blush) 4.5px,var(--blush) 5.5px,transparent 6px) 0 0/10px 10px repeat-x}
+.arch{width:62px;height:72px;margin:0 auto 8px;border:1.5px solid var(--gold);border-radius:999px 999px 10px 10px;display:grid;place-items:center;font-size:26px;background:linear-gradient(160deg,var(--pearl),var(--card));box-shadow:inset 0 0 0 4px var(--card),inset 0 0 0 5px var(--line)}
+.logo b{font:400 2rem 'Pinyon Script',cursive;color:var(--rose);display:block}
+.logo small{color:var(--soft);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:.95rem}
+nav a{display:flex;gap:10px;align-items:center;padding:11px 14px;border-radius:14px;color:var(--ink);text-decoration:none;cursor:pointer}
+nav a:hover{background:var(--pearl)}nav a.on{background:linear-gradient(135deg,var(--pearl),var(--champ));box-shadow:inset 0 0 0 1px var(--gold)}
+main{flex:1;padding:32px clamp(16px,4vw,44px);max-width:1100px;min-width:0}
+section{display:none}section.on{display:block;animation:f .4s}@keyframes f{from{opacity:0;transform:translateY(6px)}}
+.sub{color:var(--soft);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.15rem;margin:4px 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;box-shadow:var(--sh);position:relative}
+.card::before,.card::after{content:"";position:absolute;top:6px;left:6px;width:44px;height:44px;pointer-events:none;opacity:.85;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%239fc3dc' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M3 40V16C3 6 8 3 16 3H40'/%3E%3Cpath d='M9 36V18C9 12 12 9 18 9H36' stroke-opacity='.6'/%3E%3Cpath d='M14 14c0-4 6-4 6 0s-5 4-7 1'/%3E%3Ccircle cx='3' cy='3' r='1.6' fill='%239fc3dc'/%3E%3C/svg%3E") no-repeat}
+.card::after{left:auto;right:6px;transform:scaleX(-1)}
+.card h3{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.card h3 a{font:600 .8rem 'Nunito Sans';color:var(--rose);cursor:pointer;text-decoration:none}
+.bar{height:12px;border-radius:9px;background:var(--pearl);overflow:hidden;box-shadow:inset 0 0 0 1px var(--line)}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--blush),var(--rose));border-radius:9px;transition:width .5s}
+.big{font:600 2.6rem 'Cormorant Garamond',serif;color:var(--rose)}
+.muted{color:var(--soft);font-size:.9rem}
+.empty{text-align:center;color:var(--soft);padding:18px 8px;font-style:italic;font-family:'Cormorant Garamond',serif;font-size:1.1rem}
+button,input,select,textarea{font:inherit;color:inherit}
+.btn{background:linear-gradient(135deg,var(--rose),#c99590);color:#fff;border:0;border-radius:99px;padding:10px 22px;cursor:pointer;box-shadow:0 3px 10px rgba(181,120,115,.3)}
+.btn.g{background:transparent;color:var(--rose);border:1px solid var(--blush);box-shadow:none}
+.btn:hover{filter:brightness(1.05)}
+.ic{background:none;border:0;cursor:pointer;opacity:.7;font-size:1rem}.ic:hover{opacity:1}
+input,select,textarea{background:var(--inp,var(--bg));border:1px solid var(--line);border-radius:14px;padding:10px 14px;width:100%;outline:0}
+input:focus,select:focus,textarea:focus{border-color:var(--rose)}
+.form{display:grid;grid-template-columns:2fr 1fr 1fr auto;gap:10px;margin-bottom:18px;align-items:start}
+.form.e{grid-template-columns:2fr 1fr 1fr 1fr auto}
+.err{color:var(--rose);font-size:.85rem;min-height:1.2em;margin:-10px 0 8px}
+.row{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px dashed var(--line)}
+.row:last-child{border:0}.row .t{flex:1;min-width:0}.row.d .n{text-decoration:line-through;opacity:.55}
+.chk{appearance:none;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--gold);background:radial-gradient(circle at 35% 30%,#fff,var(--pearl));cursor:pointer;flex:none}
+.chk:checked{background:var(--rose);border-color:var(--rose);box-shadow:inset 0 0 0 4px var(--card)}
+.tag{font-size:.72rem;padding:2px 10px;border-radius:99px;background:var(--pearl);border:1px solid var(--line);color:var(--soft)}
+.late{color:var(--rose);font-weight:600}
+.tabs{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}.tabs button{border:1px solid var(--line);background:none;border-radius:99px;padding:6px 16px;cursor:pointer}.tabs .on{background:var(--pearl);border-color:var(--gold)}
+.cd{text-align:center}.cd .big{font-size:3.2rem;line-height:1}
+.ring{position:relative;width:min(300px,78vw);margin:10px auto}.ring svg{width:100%;transform:rotate(-90deg)}
+.ring div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.ring b{font:500 3.6rem 'Cormorant Garamond',serif}
+.focus{text-align:center;max-width:520px;margin:auto}
+.ctr{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:14px 0}
+.moods{display:flex;gap:10px;flex-wrap:wrap}
+.mo{flex:1;min-width:62px;border:1px solid var(--line);background:var(--inp,var(--bg));border-radius:18px 18px 12px 12px;padding:10px 4px;cursor:pointer;text-align:center;font-size:.78rem;color:var(--soft)}
+.mo span{display:block;font-size:1.7rem}.mo.on{background:var(--pearl);border-color:var(--rose);color:var(--ink)}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;font-size:.75rem;color:var(--soft)}.week span{display:block;font-size:1.5rem}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:9;text-align:center}.toast.s{opacity:1}
+.q{font:italic 1.25rem/1.4 'Cormorant Garamond',serif}
+label{font-size:.85rem;color:var(--soft)}
+@media(max-width:800px){
+body{display:block;padding-bottom:76px}
+aside{position:fixed;top:auto;bottom:0;left:0;right:0;width:auto;height:auto;flex-direction:row;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));border:0;border-top:1px solid var(--line);z-index:5;justify-content:space-around}
+aside::after{display:none}.logo{display:none}nav{display:flex;width:100%;justify-content:space-around}nav a{flex-direction:column;gap:0;padding:6px 8px;font-size:.68rem}
+.form,.form.e{grid-template-columns:1fr 1fr}.form>:first-child{grid-column:1/-1}}
+</style></head><body>
+<aside><div class="logo"><div class="arch">🕊️</div><b>Little Day</b><small>every little day, meaningful</small></div>
+<nav id="nav"></nav></aside>
+<main>
+<section id="dashboard"></section>
+<section id="tasks"><h1>Tasks</h1><p class="sub">Small steps, gently done.</p>
+<div class="card"><form class="form" id="tf" novalidate><input type="hidden" id="tid"><input id="tn" placeholder="What would you like to do?" maxlength="80"><select id="tc"></select><input type="date" id="td"><button class="btn" id="tb">Add</button></form><div class="err" id="te"></div>
+<div class="bar"><i id="tbar"></i></div><p class="muted" id="tstat"></p>
+<div class="tabs" id="tt"></div><div id="tl"></div></div></section>
+<section id="countdown"><h1>Countdown</h1><p class="sub">Something lovely to look forward to.</p>
+<div class="card" style="margin-bottom:18px"><form class="form e" id="ef" novalidate><input type="hidden" id="eid"><input id="en" placeholder="Event name" maxlength="60"><input type="date" id="ed"><select id="ec"></select><input id="ex" placeholder="Short description" maxlength="90"><button class="btn" id="eb">Add</button></form><div class="err" id="ee"></div></div>
+<div class="grid" id="el"></div></section>
+<section id="focus"><div class="focus"><h1>Focus Room</h1><p class="sub">One quiet thing at a time.</p>
+<div class="card"><div class="tabs" style="justify-content:center" id="ft"></div>
+<div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="54" fill="none" stroke="var(--pearl)" stroke-width="7"/><circle id="arc" cx="60" cy="60" r="54" fill="none" stroke="var(--rose)" stroke-width="7" stroke-linecap="round" stroke-dasharray="339.3" stroke-dashoffset="0"/></svg><div><b id="clock">25:00</b><span class="muted" id="fm">Focus</span></div></div>
+<div class="ctr"><button class="btn" id="fs">Start</button><button class="btn g" id="fr">Reset</button></div>
+<p class="muted">Focus sessions completed today: <b id="fc">0</b></p></div></div></section>
+<section id="mood"><h1>Daily Mood</h1><p class="sub">However you feel is welcome here.</p>
+<div class="grid"><div class="card"><h3>How are you today?</h3><div class="moods" id="mm"></div><br><label for="mn">A little note (optional)</label><textarea id="mn" rows="3" maxlength="300" placeholder="What’s on your heart?"></textarea><br><br><button class="btn" id="ms">Save entry</button></div>
+<div class="card"><h3>This week</h3><div class="week" id="mw"></div><h3 style="margin-top:20px">History</h3><div id="mh"></div></div></div></section>
+<section id="settings"><h1>Settings</h1><p class="sub">Make it yours.</p>
+<div class="card" style="max-width:520px;display:grid;gap:12px"><label>Your name<input id="sn" maxlength="30" placeholder="Beautiful"></label>
+<label>Focus minutes<input type="number" id="sf" min="1" max="120"></label><label>Break minutes<input type="number" id="sb" min="1" max="60"></label>
+<label>Theme<select id="st"><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<div class="ctr" style="justify-content:flex-start"><button class="btn" id="ss">Save settings</button><button class="btn g" id="sx">Erase all data</button></div></div></section>
+</main><div class="toast" id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),KEY='littleday';
+const CATS=['Personal','Study','Work','Business','Other'],EC=['Birthday','Exam','Deadline','Trip','Special','Milestone'];
+const MO=[['happy','😊','Happy'],['calm','🌷','Calm'],['neutral','😐','Neutral'],['tired','😴','Tired'],['sad','🥺','Sad']];
+const QS=['Make every little day feel meaningful.','Softly, slowly, you are still moving forward.','Small joys are the pearls of an ordinary day.','You don’t have to do it all, just the next gentle thing.','Be kind to yourself, you are doing beautifully.','A calm heart makes room for good things.','Today is a blank page. Write it sweetly.'];
+const DEF={tasks:[],events:[],moods:{},sessions:{},set:{name:'',focus:25,brk:5,theme:'light'}};
+let S=load();function load(){try{const d=JSON.parse(localStorage.getItem(KEY)||'null');return d?{...structuredClone(DEF),...d,set:{...DEF.set,...(d.set||{})}}:structuredClone(DEF)}catch(e){return structuredClone(DEF)}}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const iso=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const days=d=>Math.round((new Date(d+'T00:00')-new Date(iso()+'T00:00'))/864e5);
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('s');setTimeout(()=>t.classList.remove('s'),2600)}
+const PAGES=[['dashboard','🏠','Dashboard'],['tasks','🎀','Tasks'],['countdown','🕰️','Countdown'],['focus','🌸','Focus Room'],['mood','🕊️','Daily Mood'],['settings','⚙️','Settings']];
+$('#nav').innerHTML=PAGES.map(p=>`<a data-p="${p[0]}"><span>${p[1]}</span>${p[2]}</a>`).join('');
+function go(p){if(!PAGES.some(x=>x[0]===p))p='dashboard';document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===p));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.p===p));if(location.hash!=='#'+p)location.hash=p;render();scrollTo(0,0)}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-p]');if(a)go(a.dataset.p)});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+function theme(){document.documentElement.setAttribute('data-theme',S.set.theme==='dark'?'dark':'light')}
+/* TASKS */
+$('#tc').innerHTML=CATS.map(c=>`<option>${c}</option>`).join('');$('#ec').innerHTML=EC.map(c=>`<option>${c}</option>`).join('');
+let filt='all';
+$('#tt').innerHTML=[['all','All'],['todo','To do'],['done','Completed']].map(f=>`<button data-f="${f[0]}">${f[1]}</button>`).join('');
+$('#tt').onclick=e=>{if(e.target.dataset.f){filt=e.target.dataset.f;renderTasks()}};
+$('#tf').onsubmit=e=>{e.preventDefault();const n=$('#tn').value.trim(),id=$('#tid').value;
+if(!n){$('#te').textContent='Please give your task a name.';return}$('#te').textContent='';
+const o={name:n,cat:$('#tc').value,due:$('#td').value};
+if(id){Object.assign(S.tasks.find(t=>t.id===id),o)}else S.tasks.push({id:uid(),done:false,...o});
+save();$('#tf').reset();$('#tid').value='';$('#tb').textContent='Add';render()};
+$('#tl').onclick=e=>{const r=e.target.closest('[data-id]');if(!r)return;const t=S.tasks.find(x=>x.id===r.dataset.id),a=e.target.dataset.a;
+if(e.target.classList.contains('chk')){t.done=e.target.checked;save();render()}
+else if(a==='del'){S.tasks=S.tasks.filter(x=>x!==t);save();render()}
+else if(a==='edit'){$('#tid').value=t.id;$('#tn').value=t.name;$('#tc').value=t.cat;$('#td').value=t.due;$('#tb').textContent='Save';$('#tn').focus()}};
+function pct(){const n=S.tasks.length,d=S.tasks.filter(t=>t.done).length;return{n,d,p:n?Math.round(d/n*100):0}}
+function renderTasks(){const{n,d,p}=pct();$('#tbar').style.width=p+'%';$('#tstat').textContent=`${d} completed · ${n-d} remaining · ${p}%`;
+document.querySelectorAll('#tt button').forEach(b=>b.classList.toggle('on',b.dataset.f===filt));
+const L=S.tasks.filter(t=>filt==='all'||(filt==='done')===t.done).sort((a,b)=>a.done-b.done||(a.due||'9').localeCompare(b.due||'9'));
+$('#tl').innerHTML=L.length?L.map(t=>`<div class="row ${t.done?'d':''}" data-id="${t.id}"><input type="checkbox" class="chk" ${t.done?'checked':''} aria-label="Done"><div class="t"><div class="n">${esc(t.name)}</div><span class="tag">${t.cat}</span> ${t.due?`<span class="muted ${!t.done&&days(t.due)<0?'late':''}">${fmt(t.due)}${!t.done&&days(t.due)<0?' · overdue':''}</span>`:''}</div><button class="ic" data-a="edit" title="Edit">✏️</button><button class="ic" data-a="del" title="Delete">🗑️</button></div>`).join(''):'<div class="empty">Nothing here yet. Add your first little task ✨</div>'}
+/* COUNTDOWN */
+$('#ef').onsubmit=e=>{e.preventDefault();const n=$('#en').value.trim(),d=$('#ed').value,id=$('#eid').value;
+if(!n||!d){$('#ee').textContent='Please add an event name and a date.';return}$('#ee').textContent='';
+const o={name:n,date:d,cat:$('#ec').value,desc:$('#ex').value.trim()};
+if(id)Object.assign(S.events.find(t=>t.id===id),o);else S.events.push({id:uid(),...o});
+save();$('#ef').reset();$('#eid').value='';$('#eb').textContent='Add';render()};
+$('#el').onclick=e=>{const r=e.target.closest('[data-id]');if(!r)return;const t=S.events.find(x=>x.id===r.dataset.id),a=e.target.dataset.a;
+if(a==='del'){S.events=S.events.filter(x=>x!==t);save();render()}
+else if(a==='edit'){$('#eid').value=t.id;$('#en').value=t.name;$('#ed').value=t.date;$('#ec').value=t.cat;$('#ex').value=t.desc;$('#eb').textContent='Save';$('#en').focus();scrollTo(0,0)}};
+const evs=()=>[...S.events].sort((a,b)=>{const x=days(a.date),y=days(b.date);return(x<0)-(y<0)||Math.abs(x)-Math.abs(y)});
+const dtxt=n=>n===0?'today!':n>0?`in ${n} day${n>1?'s':''}`:`${-n} day${n<-1?'s':''} ago`;
+function renderEvents(){$('#el').innerHTML=S.events.length?evs().map(v=>{const n=days(v.date);return`<div class="card cd" data-id="${v.id}"><span class="tag">${v.cat}</span><h3 style="justify-content:center;margin:8px 0">${esc(v.name)}</h3><div class="big">${Math.abs(n)}</div><div class="muted">${n===0?'it’s today ✨':n>0?'days to go':'days ago'}</div><p>${esc(v.name)} is ${dtxt(n)}.</p><p class="muted">${fmt(v.date)}${v.desc?' · '+esc(v.desc):''}</p><button class="ic" data-a="edit">✏️</button><button class="ic" data-a="del">🗑️</button></div>`}).join(''):'<div class="card empty" style="grid-column:1/-1">No countdowns yet. Add a birthday, trip or exam 🎀</div>'}
+/* FOCUS */
+let T={mode:'focus',left:S.set.focus*60,run:false,end:0,iv:null,started:false};
+const dur=()=>(T.mode==='focus'?S.set.focus:S.set.brk)*60;
+$('#ft').innerHTML='<button data-m="focus">Focus</button><button data-m="break">Short break</button>';
+$('#ft').onclick=e=>{if(e.target.dataset.m){stop();T.mode=e.target.dataset.m;T.left=dur();drawT()}};
+function stop(){clearInterval(T.iv);T.run=false;T.started=false}
+$('#fs').onclick=()=>{if(T.run){T.left=Math.max(0,Math.round((T.end-Date.now())/1000));clearInterval(T.iv);T.run=false}else{if(!T.started&&'Notification'in window&&Notification.permission==='default')try{Notification.requestPermission()}catch(e){}
+T.run=true;T.started=true;T.end=Date.now()+T.left*1000;T.iv=setInterval(tick,250)}drawT()};
+$('#fr').onclick=()=>{stop();T.left=dur();drawT()};
+function tick(){T.left=Math.max(0,Math.round((T.end-Date.now())/1000));if(T.left<=0){stop();done()}drawT()}
+function beep(){try{const c=new AudioContext(),o=c.createOscillator(),g=c.createGain();o.connect(g);g.connect(c.destination);o.frequency.value=660;g.gain.setValueAtTime(.15,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+1.2);o.start();o.stop(c.currentTime+1.2)}catch(e){}}
+function done(){const f=T.mode==='focus';if(f){S.sessions[iso()]=(S.sessions[iso()]||0)+1;save()}
+const m=f?'Focus session complete 🌸 Time for a little break.':'Break is over. Ready when you are ✨';toast(m);beep();
+try{if('Notification'in window&&Notification.permission==='granted')new Notification('Little Day',{body:m})}catch(e){}
+T.mode=f?'break':'focus';T.left=dur();drawT()}
+function drawT(){const m=String(Math.floor(T.left/60)).padStart(2,'0'),s=String(T.left%60).padStart(2,'0');$('#clock').textContent=m+':'+s;
+$('#arc').style.strokeDashoffset=339.3*(1-T.left/dur());$('#fm').textContent=T.mode==='focus'?'Focus time':'Short break';
+$('#fs').textContent=T.run?'Pause':T.started&&T.left<dur()?'Resume':'Start';$('#fc').textContent=S.sessions[iso()]||0;
+document.querySelectorAll('#ft button').forEach(b=>b.classList.toggle('on',b.dataset.m===T.mode));document.title=T.run?m+':'+s+' · Little Day':'Little Day'}
+/* MOOD */
+let pick=null;
+$('#mm').onclick=e=>{const b=e.target.closest('[data-k]');if(b){pick=b.dataset.k;renderMood()}};
+$('#ms').onclick=()=>{if(!pick){toast('Choose a mood first 🌷');return}S.moods[iso()]={k:pick,note:$('#mn').value.trim()};save();toast('Saved. Thank you for checking in 💗');renderMood()};
+const mo=k=>MO.find(m=>m[0]===k);
+function renderMood(){const td=S.moods[iso()];if(pick===null&&td){pick=td.k;$('#mn').value=td.note}
+$('#mm').innerHTML=MO.map(m=>`<button class="mo ${pick===m[0]?'on':''}" data-k="${m[0]}"><span>${m[1]}</span>${m[2]}</button>`).join('');
+let w='';for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);const e=S.moods[iso(d)];w+=`<div>${d.toLocaleDateString('en-US',{weekday:'short'})}<span>${e?mo(e.k)[1]:'·'}</span></div>`}$('#mw').innerHTML=w;
+const H=Object.keys(S.moods).sort().reverse();
+$('#mh').innerHTML=H.length?H.map(d=>{const e=S.moods[d],m=mo(e.k);return`<div class="row"><span style="font-size:1.5rem">${m[1]}</span><div class="t"><b>${m[2]}</b> <span class="muted">${fmt(d)}</span>${e.note?`<div class="muted">${esc(e.note)}</div>`:''}</div></div>`}).join(''):'<div class="empty">No entries yet. Your first one will appear here.</div>'}
+/* DASHBOARD */
+function renderDash(){const h=new Date().getHours(),g=h<5?'Sweet dreams':h<12?'Good morning':h<18?'Good afternoon':'Good evening',nm=S.set.name?', '+esc(S.set.name):'';
+const{n,d,p}=pct(),pend=S.tasks.filter(t=>!t.done).sort((a,b)=>(a.due||'9').localeCompare(b.due||'9')).slice(0,4),up=evs().filter(v=>days(v.date)>=0).slice(0,3),td=S.moods[iso()];
+$('#dashboard').innerHTML=`<h1>${g}${nm} 🌷</h1><p class="sub">${new Date().toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</p><div class="grid">
+<div class="card"><h3>Daily progress <a data-p="tasks">Tasks →</a></h3><div class="big">${p}%</div><div class="bar"><i style="width:${p}%"></i></div><p class="muted">${d} of ${n} tasks completed</p></div>
+<div class="card"><h3>Today’s tasks <a data-p="tasks">See all →</a></h3>${pend.length?pend.map(t=>`<div class="row"><div class="t">${esc(t.name)}<div class="muted">${t.cat}${t.due?' · '+fmt(t.due):''}</div></div></div>`).join(''):'<div class="empty">All clear. Enjoy your day ✨</div>'}</div>
+<div class="card"><h3>Upcoming events <a data-p="countdown">Countdown →</a></h3>${up.length?up.map(v=>`<div class="row"><div class="t">${esc(v.name)}<div class="muted">${fmt(v.date)}</div></div><b style="color:var(--rose)">${dtxt(days(v.date))}</b></div>`).join(''):'<div class="empty">Nothing to look forward to yet 🎀</div>'}</div>
+<div class="card" style="text-align:center"><h3>Focus Room <a data-p="focus">Open →</a></h3><div class="big">${$('#clock').textContent}</div><p class="muted">${S.sessions[iso()]||0} sessions today</p><button class="btn" data-p="focus">Start focusing</button></div>
+<div class="card"><h3>Daily mood <a data-p="mood">Journal →</a></h3><div class="moods" id="dm">${MO.map(m=>`<button class="mo ${td&&td.k===m[0]?'on':''}" data-k="${m[0]}"><span>${m[1]}</span>${m[2]}</button>`).join('')}</div></div>
+<div class="card"><h3>Daily inspiration</h3><p class="q">“${QS[new Date().getDate()%QS.length]}”</p></div></div>`;
+$('#dm').onclick=e=>{const b=e.target.closest('[data-k]');if(b){S.moods[iso()]={k:b.dataset.k,note:(S.moods[iso()]||{}).note||''};pick=b.dataset.k;save();renderDash()}}}
+/* SETTINGS */
+$('#ss').onclick=()=>{const f=+$('#sf').value,b=+$('#sb').value;if(!(f>=1&&f<=120&&b>=1&&b<=60)){toast('Please enter valid minutes.');return}
+S.set={name:$('#sn').value.trim(),focus:f,brk:b,theme:$('#st').value};save();theme();if(!T.run){stop();T.left=dur();drawT()}toast('Settings saved 🌸')};
+$('#sx').onclick=()=>{if(confirm('Erase all tasks, events and moods? This cannot be undone.')){try{localStorage.removeItem(KEY)}catch(e){}S=structuredClone(DEF);pick=null;theme();stop();T.left=dur();go('dashboard');toast('All data erased.')}};
+function renderSet(){$('#sn').value=S.set.name;$('#sf').value=S.set.focus;$('#sb').value=S.set.brk;$('#st').value=S.set.theme==='dark'?'dark':'light'}
+function render(){renderDash();renderTasks();renderEvents();renderMood();renderSet();drawT()}
+theme();go(location.hash.slice(1)||'dashboard');
+</script></body></html>
